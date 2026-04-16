@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OPTIKA — La mode en mouvement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Syne:wght@700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<!-- Three.js EN PREMIER avant tout le reste -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<link rel="stylesheet" href="style.css"/>
+
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="toast" id="toast">✓ Ajouté au panier</div>
+
+<nav>
+  <a class="logo" href="#" onclick="return go('home')">
+    <img src="optika.png" alt="Optika" style="height:40px;width:auto;object-fit:contain"/>
+  </a>
+  <ul>
+    <li><a href="#" id="n-home" class="on" onclick="return go('home')">Accueil</a></li>
+    <li><a href="#" id="n-about" onclick="return go('about')">À propos</a></li>
+    <li><a href="#" id="n-config" onclick="return go('config')">Personnaliser</a></li>
+  </ul>
+  <button class="nav-btn" onclick="go('config')">Personnaliser →</button>
+</nav>
+
+<!-- ══════════════ ACCUEIL ══════════════ -->
+<div class="page on" id="page-home">
+  <div class="hero grid-bg">
+    <div class="hero-left">
+      <p class="tag" style="color:var(--red);margin-bottom:1.8rem;animation:up .8s .15s both">Collection 2024</p>
+      <h1 class="hero-title">L'art<br><em>porté</em><br>sur toi.</h1>
+      <p class="slogan">— La mode en mouvement</p>
+      <div class="hero-btns">
+        <button class="btn-white" onclick="go('config')">Personnaliser</button>
+        <button class="btn-ghost" onclick="go('about')">La marque</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="logo-wrap">
+        <div class="orb"></div><div class="orb"></div>
+        <div class="glow"></div>
+        <img class="logo-big" src="optika.png" alt="Optika"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="mtrack">
+      <span><b>La mode en mouvement</b></span><span>—</span><span>Op-Art</span><span>—</span>
+      <span><b>Julio Le Parc</b></span><span>—</span><span>Personnalisation</span><span>—</span>
+      <span>Art accessible</span><span>—</span><span><b>Optika Studio</b></span><span>—</span>
+      <span><b>La mode en mouvement</b></span><span>—</span><span>Op-Art</span><span>—</span>
+      <span><b>Julio Le Parc</b></span><span>—</span><span>Personnalisation</span><span>—</span>
+      <span>Art accessible</span><span>—</span><span><b>Optika Studio</b></span><span>—</span>
+    </div>
+  </div>
+
+  <section class="vals sep">
+    <div class="vals-l">
+      <p class="tag" style="color:var(--yel);margin-bottom:1rem">Ce qu'on est</p>
+      <h2 class="big">Nos<br><em>valeurs</em></h2>
+    </div>
+    <div class="vals-r">
+      <div class="val"><div class="dot" style="background:var(--yel)"></div><div><p class="val-name">Créativité</p><p class="val-sub">Chaque pièce est unique</p></div></div>
+      <div class="val"><div class="dot" style="background:var(--blue)"></div><div><p class="val-name">Innovation visuelle</p><p class="val-sub">L'op-art au cœur du design</p></div></div>
+      <div class="val"><div class="dot" style="background:var(--red)"></div><div><p class="val-name">Art accessible</p><p class="val-sub">L'art sort des musées</p></div></div>
+      <div class="val"><div class="dot" style="background:var(--grn)"></div><div><p class="val-name">Expérience visuelle</p><p class="val-sub">Un vêtement qui ne sera jamais vu de la même façon</p></div></div>
+    </div>
+  </section>
+
+  <!-- PRODUIT — aperçu GLB statique -->
+  <section class="prod sep">
+    <div class="prod-canvas-wrap">
+      <canvas id="preview-canvas"></canvas>
+    </div>
+    <div>
+      <p class="tag" style="color:var(--red);margin-bottom:1.2rem">Notre pièce signature</p>
+      <h2 class="big" style="margin-bottom:1.5rem">T-Shirt<br><em>d'Optika</em></h2>
+      <p class="prod-desc">Un vêtement qui ne sera jamais vu de la même façon. Les formes et les couleurs créent des illusions qui évoluent avec le mouvement du corps.</p>
+      <button class="btn-white" onclick="go('config')">Le personnaliser →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo"><img src="optika.png" alt="Optika" style="height:38px;width:auto;object-fit:contain"/></div>
+    <p>La mode en mouvement</p>
+    <div><a href="#" onclick="return go('home')">Accueil</a><a href="#" onclick="return go('about')">À propos</a><a href="#" onclick="return go('config')">Personnaliser</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════ À PROPOS ══════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero grid-bg sep" style="display:grid;grid-template-columns:1fr 1fr;align-items:flex-end;min-height:62vh;padding:10rem 5rem 0;">
+    <div style="position:relative;z-index:2;padding-bottom:5rem;">
+      <p class="tag" style="color:var(--red);margin-bottom:1.5rem">La marque</p>
+      <h1 class="about-title">À propos<br><em>d'Optika.</em></h1>
+    </div>
+    <div style="position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;height:100%;">
+      <img src="man.png" alt="Mannequin Optika" style="height:85%;max-height:560px;width:auto;object-fit:contain;object-position:bottom;"/>
+    </div>
+  </div>
+
+  <section class="msg sep">
+    <span class="tag" style="color:var(--yel)">Notre message</span>
+    <p class="msg-q" style="margin-top:2rem">Un vêtement qui ne sera<br>jamais vu de la même façon.</p>
+    <p class="msg-sub">Les formes, les couleurs et les effets optiques créent des illusions<br>qui évoluent avec le mouvement du corps et la lumière.</p>
+  </section>
+
+  <section class="artist sep">
+    <div style="display:flex;align-items:center;justify-content:center">
+      <img src="Julio.png" alt="Julio Le Parc" style="width:100%;max-width:440px;height:auto;object-fit:cover;"/>
+    </div>
+    <div>
+      <p class="tag" style="color:var(--blue);margin-bottom:1rem">Inspiration artistique</p>
+      <h2 class="big" style="margin-bottom:2rem">Julio<br><em>Le Parc</em></h2>
+      <p class="artist-desc">Julio Le Parc est un artiste connu pour son travail autour de la lumière, du mouvement et de la perception visuelle. On retrouve dans ses œuvres des formes géométriques, des lignes et des cercles qui créent des illusions d’optique.
+
+        Son travail fait partie de l’art cinétique et du 
+        op art, des mouvements artistiques qui cherchent à créer des effets visuels dynamique.
+        </p>
+    </div>
+  </section>
+
+  <section class="cibles sep">
+    <p class="tag" style="color:var(--red)">Notre public</p>
+    <h2 class="big" style="margin-top:.5rem">Pour <em>qui ?</em></h2>
+    <div class="cards">
+      <div class="card"><p class="card-n">Cible principale</p><p class="card-r">Jeunes créatifs</p><p class="card-d">18–35 ans<br>Mode / graphisme / art</p></div>
+      <div class="card"><p class="card-n">Cible secondaire</p><p class="card-r">Amateurs d'art</p><p class="card-d">Pièces originales<br>Art contemporain</p></div>
+      <div class="card"><p class="card-n">Relais</p><p class="card-r">Influenceurs</p><p class="card-d">Instagram / TikTok<br>Design & graphisme</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo"><img src="optika.png" alt="Optika" style="height:38px;width:auto;object-fit:contain"/></div>
+    <p>La mode en mouvement</p>
+    <div><a href="#" onclick="return go('home')">Accueil</a><a href="#" onclick="return go('about')">À propos</a><a href="#" onclick="return go('config')">Personnaliser</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════ CONFIGURATEUR ══════════════ -->
+<div class="page" id="page-config">
+  <div class="cfg-head sep">
+    <p class="tag">Studio de création</p>
+    <h2 class="big" style="margin-top:.5rem">Personnalisez <em>votre pièce</em></h2>
+    <p style="font-family:var(--mono);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(242,240,236,.45);margin-top:1.2rem;">← Glisser pour faire tourner →</p>
+  </div>
+
+  <div class="cfg-main">
+    <div class="canvas3d">
+      <div class="cfg-loading" id="cfg-loading">
+        <img src="optika.png" alt="Optika" style="height:36px;object-fit:contain;opacity:.5"/>
+        <div class="cfg-loading-bar"></div>
+        <p>Chargement du modèle...</p>
+      </div>
+      <canvas id="three-canvas"></canvas>
+      <div class="view-btns">
+        <button class="view-btn on" onclick="setView('normal',this)">T-Shirt</button>
+        <button class="view-btn" onclick="setView('lenti',this)">✦ Voir l'effet lenticulaire</button>
+      </div>
+
+    </div>
+
+    <div class="panel">
+      <div class="pb">
+        <p class="pb-t">01 Design</p>
+        <div style="display:flex;gap:.5rem;">
+          <button class="zb on" id="d-btn-1" style="flex:1;justify-content:center" onclick="switchDesign(1,this)"><span class="zname">Design 1</span></button>
+          <button class="zb" id="d-btn-2" style="flex:1;justify-content:center" onclick="switchDesign(2,this)"><span class="zname">Design 2</span></button>
+        </div>
+      </div>
+
+      <div class="pb">
+        <p class="pb-t">02 Couleur</p>
+        <div class="pal">
+          <div class="sw" style="background:#FFD600" data-c="#FFD600" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#E8000B" data-c="#E8000B" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#1A3EFF" data-c="#1A3EFF" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#00A550" data-c="#00A550" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#080808;border:1px solid #333" data-c="#080808" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#F2F0EC;border:1px solid #444" data-c="#F2F0EC" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#888" data-c="#888888" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#FF7F00" data-c="#FF7F00" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#9B00FF" data-c="#9B00FF" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#00CFFF" data-c="#00CFFF" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#FF0090" data-c="#FF0090" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#FF6B6B" data-c="#FF6B6B" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#44D48A" data-c="#44D48A" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#FFEC60" data-c="#FFEC60" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#333" data-c="#333333" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#8B3A10" data-c="#8B3A10" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#0025CC" data-c="#0025CC" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#1C4040" data-c="#1C4040" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#4A2080" data-c="#4A2080" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#CCCCCC;border:1px solid #555" data-c="#CCCCCC" onclick="applyC(this)"></div>
+          <div class="sw" style="background:#C8A96E" data-c="#C8A96E" onclick="applyC(this)"></div>
+        </div>
+      </div>
+
+      <div class="pb">
+        <p class="pb-t">03 Personnalisé</p>
+        <div class="crow">
+          <label>HEX</label>
+          <input type="color" id="cpick" value="#FFD600" oninput="applyCustom(this)"/>
+          <span class="hx" id="hx">#FFD600</span>
+        </div>
+      </div>
+
+      <div class="pcta">
+        <div class="price-row">
+          <span class="price-l">Prix estimé</span>
+          <span class="price-n">45<small style="font-size:1.3rem;color:#555">,00 €</small></span>
+        </div>
+        <button class="btn-cart" onclick="addCart()">Ajouter au panier →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
